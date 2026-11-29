@@ -2,6 +2,7 @@ import QtQuick
 import "../design" as Design
 import QtQuick.Controls as Controls
 import QtQuick.Layouts
+import org.kde.kirigami as Kirigami
 
 RowLayout {
     id: root
@@ -62,13 +63,13 @@ RowLayout {
 
             enabled: root.editable
             Accessible.name: root.accessibleName
-            padding: 0
             from: root.minimumValue
             live: true
             touchDragThreshold: 0
             to: root.maximumValue
             stepSize: root.stepSize
             snapMode: Controls.Slider.SnapAlways
+            Kirigami.StyleHints.tickMarkStepSize: -1
 
             onMoved: root.valueEdited(value)
 
@@ -80,36 +81,6 @@ RowLayout {
                 restoreMode: Binding.RestoreNone
             }
 
-            background: Rectangle {
-                x: slider.leftPadding
-                y: slider.topPadding
-                    + (slider.availableHeight - height) / 2
-
-                width: slider.availableWidth
-                height: 22
-                radius: 11
-                color: root.palette.light
-                border.width: slider.visualFocus ? 1 : 0
-                border.color: root.palette.highlight
-
-                Rectangle {
-                    width: slider.position * parent.width
-                    anchors.right: slider.mirrored ? parent.right : undefined
-                    anchors.left: slider.mirrored ? undefined : parent.left
-                    height: parent.height
-                    radius: 11
-
-                    color: root.muted
-                        ? root.palette.shadow
-                        : root.palette.highlight
-                }
-            }
-
-            // A zero-width handle makes the native input range match the drawn track.
-            handle: Item {
-                width: 0
-                height: 0
-            }
         }
 
         Text {

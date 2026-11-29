@@ -205,9 +205,9 @@ Rectangle {
         { key: "wifi", title: qsTr("Wi-Fi"), module: "kcm_networkmanagement" },
         { key: "bluetooth", title: qsTr("Bluetooth"), icon: "bluetooth-symbolic", module: "kcm_bluetooth" },
         { key: "power", title: qsTr("Power Mode"), subtitle: qsTr("Power profiles"), icon: "power-profile-balanced-symbolic", module: "kcm_powerdevilprofilesconfig" },
-        { key: "night", title: qsTr("Night Light"), subtitle: qsTr("Color temperature"), icon: "night-light-symbolic", module: "kcm_nightlight" },
+        { key: "night", title: qsTr("Night Light"), subtitle: qsTr("Temperature"), icon: "night-light-symbolic", module: "kcm_nightlight" },
         { key: "quiet", title: qsTr("Do Not Disturb"), icon: "notifications-disabled-symbolic", module: "history" },
-        { key: "display", title: qsTr("Display"), subtitle: qsTr("Resolution and refresh rate"), icon: "video-display-symbolic", module: "kcm_kscreen" },
+        { key: "display", title: qsTr("Display"), subtitle: qsTr("Resolution"), icon: "video-display-symbolic", module: "kcm_kscreen" },
         { key: "awake", title: qsTr("Keep Awake"), icon: "keep-awake-symbolic" },
         { key: "battery", title: qsTr("Battery"), icon: "battery-symbolic", module: "battery" },
         { key: "media", title: qsTr("Media"), icon: "media-symbolic", module: "media" },
@@ -435,7 +435,7 @@ Rectangle {
                     subtitle: {
                         switch (modelData.key) {
                         case "wifi":
-                            return wifi.item?.connectionStatus ?? qsTr("Unavailable")
+                            return wifi.item?.wiredConnected ? qsTr("Ethernet") : (wifi.item?.connectionStatus ?? qsTr("Unavailable"))
                         case "bluetooth":
                             return !bluetoothBackend?.adapter ? qsTr("Unavailable")
                                 : bluetoothBackend.busy ? qsTr("Updating…")

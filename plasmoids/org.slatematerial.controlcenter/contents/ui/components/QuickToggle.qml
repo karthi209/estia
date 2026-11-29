@@ -47,8 +47,8 @@ Rectangle {
             Layout.fillWidth: true
             Layout.minimumWidth: 0
             Layout.fillHeight: true
-            leftPadding: 10
-            rightPadding: 5
+            leftPadding: 7
+            rightPadding: 2
             enabled: root.canToggle
             Accessible.name: root.primaryAccessibleName || root.title
             Controls.ToolTip.text: root.title + " · " + root.subtitle
@@ -58,7 +58,7 @@ Rectangle {
             onClicked: root.clicked(primary)
 
             contentItem: RowLayout {
-                spacing: 7
+                spacing: 6
                 SymbolicIcon {
                     iconName: root.iconName
 
@@ -99,10 +99,10 @@ Rectangle {
         Controls.AbstractButton {
             id: disclosure
             visible: root.hasDetails
-            Layout.preferredWidth: 32
-            Layout.minimumWidth: 32
+            Layout.preferredWidth: 26
+            Layout.minimumWidth: 26
             Layout.fillHeight: true
-            padding: 7
+            padding: 5
             Accessible.name: root.detailsAccessibleName || qsTr("%1 details").arg(root.title)
             onClicked: root.detailsRequested(disclosure)
             contentItem: SymbolicIcon {
