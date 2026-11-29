@@ -58,7 +58,7 @@ Rectangle {
             onClicked: root.clicked(primary)
 
             contentItem: RowLayout {
-                spacing: 6
+                spacing: Design.Metrics.tightGap
                 SymbolicIcon {
                     iconName: root.iconName
 

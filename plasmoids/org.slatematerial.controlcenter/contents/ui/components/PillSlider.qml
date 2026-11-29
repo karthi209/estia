@@ -26,15 +26,17 @@ RowLayout {
         slider.forceActiveFocus(Qt.TabFocusReason)
     }
 
-    spacing: 12
+    spacing: Design.Metrics.controlGap
 
     Controls.AbstractButton {
         id: iconButton
         enabled: root.iconClickable
         Accessible.name: root.muted ? "Unmute " + root.accessibleName : "Mute " + root.accessibleName
         onClicked: root.iconClicked()
-        Layout.preferredWidth: 32
-        Layout.preferredHeight: 32
+        Layout.preferredWidth: Design.Metrics.iconButtonSize
+        Layout.preferredHeight: Design.Metrics.iconButtonSize
+        Layout.alignment: Qt.AlignTop
+        padding: Design.Metrics.tightGap
 
         background: Rectangle {
             radius: 16
@@ -59,7 +61,7 @@ RowLayout {
             objectName: "slider"
 
             Layout.fillWidth: true
-            Layout.preferredHeight: 32
+            Layout.preferredHeight: Design.Metrics.iconButtonSize
 
             enabled: root.editable
             Accessible.name: root.accessibleName
@@ -99,6 +101,9 @@ RowLayout {
         color: root.palette.placeholderText
         font.pixelSize: Design.Metrics.labelSize
         Layout.preferredWidth: Math.max(34, implicitWidth)
+        Layout.preferredHeight: Design.Metrics.iconButtonSize
+        Layout.alignment: Qt.AlignTop
+        verticalAlignment: Text.AlignVCenter
         horizontalAlignment: Text.AlignRight
     }
 }

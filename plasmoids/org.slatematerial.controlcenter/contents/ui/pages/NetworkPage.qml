@@ -2,10 +2,11 @@ import QtQuick
 import QtQuick.Controls as Controls
 import QtQuick.Layouts
 import "../components"
+import "../design" as Design
 
 ColumnLayout {
     id: root
-    spacing: 8
+    spacing: Design.Metrics.controlGap
     signal closeRequested()
     signal settingsRequested()
     property var selectedNetwork: null
@@ -83,7 +84,7 @@ ColumnLayout {
         readonly property real scrollGutter: Math.max(10, wifiScrollbar.width) + 4
         Layout.fillWidth: true
         Layout.preferredHeight: 190
-        spacing: 4
+        spacing: Design.Metrics.tightGap
         visible: backend.wifiEnabled && backend.hasWifi
         clip: true
         model: visible ? root.networks : null

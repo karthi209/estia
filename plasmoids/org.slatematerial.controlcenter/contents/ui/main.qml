@@ -25,8 +25,9 @@ PlasmoidItem {
     readonly property bool awakeOn: !!keepAwakeLoader.item?.active
     readonly property bool nightLightOn: !!nightLightLoader.item?.running && !nightLightLoader.item?.paused
         && nightLightLoader.item.temperature > 0 && nightLightLoader.item.temperature < 6500
-    readonly property int compactWidth: 60 + 24 * (
-        Number(bluetoothOn) + Number(quietOn) + Number(awakeOn) + Number(nightLightOn))
+    readonly property int statusIconCount: 2 + Number(bluetoothOn) + Number(quietOn) + Number(awakeOn) + Number(nightLightOn)
+    readonly property int compactWidth: 2 * Design.Metrics.controlGap
+        + statusIconCount * Design.Metrics.statusIconSize + (statusIconCount - 1) * Design.Metrics.tightGap
     readonly property var activeDescriptions: [
         networkLoader.item?.description ?? "",
         audioLoader.item?.deviceName ?? "",
@@ -107,7 +108,7 @@ PlasmoidItem {
         RowLayout {
             id: statusIcons
             anchors.centerIn: parent
-            spacing: 7
+            spacing: Design.Metrics.tightGap
 
             Repeater {
                 model: [
@@ -146,12 +147,12 @@ PlasmoidItem {
                         }
                     }
                     color: root.Kirigami.Theme.textColor
-                    Layout.preferredWidth: 18
-                    Layout.preferredHeight: 18
-                    Layout.minimumWidth: 18
-                    Layout.maximumWidth: 18
-                    Layout.minimumHeight: 18
-                    Layout.maximumHeight: 18
+                    Layout.preferredWidth: Design.Metrics.statusIconSize
+                    Layout.preferredHeight: Design.Metrics.statusIconSize
+                    Layout.minimumWidth: Design.Metrics.statusIconSize
+                    Layout.maximumWidth: Design.Metrics.statusIconSize
+                    Layout.minimumHeight: Design.Metrics.statusIconSize
+                    Layout.maximumHeight: Design.Metrics.statusIconSize
                 }
             }
         }

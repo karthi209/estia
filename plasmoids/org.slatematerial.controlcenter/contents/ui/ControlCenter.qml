@@ -265,11 +265,11 @@ Rectangle {
         visible: pageLoader.status !== Loader.Ready
         anchors.fill: parent
         anchors.margins: Design.Metrics.popupPadding
-        spacing: 12
+        spacing: Design.Metrics.sectionGap
 
         RowLayout {
             Layout.fillWidth: true
-            spacing: 6
+            spacing: Design.Metrics.tightGap
 
             Item { Layout.fillWidth: true }
 
@@ -282,7 +282,7 @@ Rectangle {
                         screenshot.openScreenshot(() => root.dismissRequested(),
                             () => root.pageError = qsTr("Could not open Spectacle. Check that it is installed."))
                     } },
-                    { icon: "preferences-system", kind: "settings", label: qsTr("System Settings"), action: () => settings?.openSettings("") },
+                    { icon: "configure", kind: "settings", label: qsTr("System Settings"), action: () => settings?.openSettings("") },
                     { icon: "system-lock-screen", kind: "lock", label: qsTr("Lock screen"), action: () => session?.lock() },
                     { icon: "system-shutdown", kind: "session", label: qsTr("Session menu"), action: () => session?.powerMenu() }
                 ]
@@ -290,8 +290,8 @@ Rectangle {
                 Controls.AbstractButton {
                     id: headerButton
                     required property var modelData
-                    Layout.preferredWidth: 34
-                    Layout.preferredHeight: 34
+                    Layout.preferredWidth: Design.Metrics.iconButtonSize
+                    Layout.preferredHeight: Design.Metrics.iconButtonSize
                     padding: 8
                     Controls.ToolTip.text: modelData.label
                     Controls.ToolTip.visible: hovered
@@ -328,7 +328,7 @@ Rectangle {
 
         RowLayout {
             Layout.fillWidth: true
-            spacing: 6
+            spacing: Design.Metrics.tightGap
 
             PillSlider {
                 Layout.fillWidth: true
@@ -348,8 +348,9 @@ Rectangle {
             Controls.AbstractButton {
                 id: outputButton
                 objectName: "audioOutputsButton"
-                Layout.preferredWidth: 34
-                Layout.preferredHeight: 34
+                Layout.alignment: Qt.AlignTop
+                Layout.preferredWidth: Design.Metrics.iconButtonSize
+                Layout.preferredHeight: Design.Metrics.iconButtonSize
                 padding: 9
                 enabled: !!root.audio
                 Accessible.name: qsTr("Audio outputs")
@@ -392,6 +393,8 @@ Rectangle {
         PillSlider {
             Layout.fillWidth: true
             objectName: "mainBrightness"
+            // Leave the same trailing lane as the audio output selector.
+            Layout.rightMargin: Design.Metrics.iconButtonSize + Design.Metrics.tightGap
             visible: !!brightness?.available
             accessibleName: qsTr("Brightness")
             iconName: "display-brightness-symbolic"
@@ -420,8 +423,8 @@ Rectangle {
         GridLayout {
             columns: 2
             uniformCellWidths: true
-            columnSpacing: 8
-            rowSpacing: 8
+            columnSpacing: Design.Metrics.controlGap
+            rowSpacing: Design.Metrics.controlGap
             Layout.fillWidth: true
             visible: root.visibleTiles.length > 0
 
