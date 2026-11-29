@@ -25,6 +25,6 @@ QtObject {
     readonly property int annotationSize: 10
 
     readonly property int popupWidth: 360
-    readonly property int popupRadius: 22
-    readonly property int popupPadding: 16
+    readonly property int popupRadius: 14
+    readonly property int popupPadding: 14
 }

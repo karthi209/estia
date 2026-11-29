@@ -18,11 +18,22 @@ Rectangle {
     signal clicked(Item trigger)
     signal detailsRequested(Item trigger)
 
-    implicitHeight: 54
+    implicitHeight: 46
     implicitWidth: 150
-    radius: height / 2
-    color: active ? Design.SlateDark.accent : Design.SlateDark.surface
+    radius: 9
+    color: active ? Design.SlateDark.selection : Design.SlateDark.surface
     Behavior on color { ColorAnimation { duration: 100 } }
+
+    Rectangle {
+        anchors.left: parent.left
+        anchors.leftMargin: 4
+        anchors.verticalCenter: parent.verticalCenter
+        width: 2
+        height: 16
+        radius: 1
+        color: Design.SlateDark.accent
+        visible: root.active
+    }
 
     RowLayout {
         anchors.fill: parent
@@ -49,7 +60,7 @@ Rectangle {
                 SymbolicIcon {
                     iconName: root.iconName
 
-                    color: root.active ? Design.SlateDark.accentText : Design.SlateDark.text
+                    color: Design.SlateDark.text
                     Layout.preferredWidth: 16
                     Layout.preferredHeight: 16
                 }
@@ -61,7 +72,7 @@ Rectangle {
                         elide: Text.ElideRight
                         id: tileTitle
                         text: root.title
-                        color: root.active ? Design.SlateDark.accentText : Design.SlateDark.text
+                        color: Design.SlateDark.text
                         font.pixelSize: Design.SlateDark.bodySize
                         font.weight: Font.DemiBold
                     }
@@ -70,16 +81,16 @@ Rectangle {
                         elide: Text.ElideRight
                         id: tileSubtitle
                         text: root.subtitle
-                        color: root.active ? Design.SlateDark.accentText : Design.SlateDark.secondaryText
+                        color: Design.SlateDark.secondaryText
                         font.pixelSize: Design.SlateDark.captionSize
                     }
                 }
             }
             background: Rectangle {
-                radius: height / 2
+                radius: 6
                 color: primary.down ? Design.SlateDark.pressedOverlay : primary.hovered ? Design.SlateDark.hoverOverlay : "transparent"
                 border.width: primary.visualFocus ? 1 : 0
-                border.color: root.active ? Design.SlateDark.accentText : Design.SlateDark.accent
+                border.color: Design.SlateDark.accent
             }
         }
 
@@ -95,13 +106,13 @@ Rectangle {
             contentItem: SymbolicIcon {
                 iconName: "go-next-symbolic"
 
-                color: root.active ? Design.SlateDark.accentText : Design.SlateDark.text
+                color: Design.SlateDark.text
             }
             background: Rectangle {
-                radius: height / 2
-                color: disclosure.down ? Design.SlateDark.pressedOverlay : disclosure.hovered ? Design.SlateDark.disclosureHover : Design.SlateDark.disclosureShade
+                radius: 6
+                color: disclosure.down ? Design.SlateDark.pressedOverlay : disclosure.hovered ? Design.SlateDark.disclosureHover : "transparent"
                 border.width: disclosure.visualFocus ? 1 : 0
-                border.color: root.active ? Design.SlateDark.accentText : Design.SlateDark.accent
+                border.color: Design.SlateDark.accent
             }
         }
     }

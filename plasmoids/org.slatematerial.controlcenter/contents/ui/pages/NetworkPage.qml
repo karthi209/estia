@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Controls as Controls
 import QtQuick.Layouts
 import "../components"
-import "../design" as Design
 
 ColumnLayout {
     id: root
@@ -30,7 +29,7 @@ ColumnLayout {
             onClicked: root.closeRequested()
         }
         Controls.Label {
-            text: backend.hasWifi ? qsTr("Wi-Fi") : qsTr("Network")
+            text: qsTr("Network")
             font.bold: true
             Layout.fillWidth: true
         }
@@ -43,21 +42,29 @@ ColumnLayout {
         }
     }
 
-    RowLayout {
-        visible: backend.wiredConnected
-        Layout.fillWidth: true
-        spacing: 8
+    Repeater {
+        model: backend.devicePaths
+        delegate: DetailRow {
+            id: wiredRow
+            implicitHeight: 46
+            required property string modelData
+            readonly property var device: wiredDevice
 
-        SymbolicIcon {
-            iconName: "network-wired-symbolic"
-            color: Design.SlateDark.text
-            Layout.preferredWidth: 18
-            Layout.preferredHeight: 18
-        }
-        Controls.Label {
             Layout.fillWidth: true
-            text: qsTr("Ethernet connected")
-            font.bold: true
+            visible: device?.ethernet ?? false
+            title: qsTr("Ethernet")
+            description: device?.interfaceName ? qsTr("%1 · %2").arg(device.status).arg(device.interfaceName)
+                : device?.status ?? ""
+            symbol: "network-wired-symbolic"
+            selected: device?.connected ?? false
+            actionOnly: true
+            actionLabel: device && !device.busy
+                ? device.connected ? qsTr("Disconnect") : device.canConnect ? qsTr("Connect") : ""
+                : ""
+            onActionRequested: device?.changeConnection()
+
+            property var wiredDevice: null
+            Component.onCompleted: wiredDevice = backend.ethernetDevice.createObject(wiredRow, { devicePath: modelData })
         }
     }
 
@@ -94,6 +101,7 @@ ColumnLayout {
         }
         delegate: DetailRow {
             id: entry
+            implicitHeight: 46
             required property var model
             readonly property var network: backend.describe(model)
             width: Math.max(0, listing.width - listing.scrollGutter)

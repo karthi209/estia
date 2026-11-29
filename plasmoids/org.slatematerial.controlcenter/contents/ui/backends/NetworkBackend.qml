@@ -41,6 +41,69 @@ QtObject {
         iface: "org.freedesktop.NetworkManager.Connection.Active"
     }
 
+    readonly property var devicePaths: Array.from(manager.properties.Devices ?? [], path => path.toString())
+
+    // Only instantiated while the Network page is open.
+    property Component ethernetDevice: Component {
+        QtObject {
+            id: device
+            required property string devicePath
+
+            readonly property bool ethernet: deviceState.properties.DeviceType?.value === 1
+                && state >= unavailableState
+            // NetworkManager's NMDeviceState values.
+            readonly property int unavailableState: 20
+            readonly property int disconnectedState: 30
+            readonly property int activatedState: 100
+            readonly property int deactivatingState: 110
+            readonly property int failedState: 120
+            readonly property int state: deviceState.properties.State?.value ?? 0
+            readonly property bool connected: state === activatedState
+            readonly property bool busy: pending || (state > disconnectedState && state < activatedState) || state === deactivatingState
+            readonly property bool canConnect: wiredState.properties.Carrier === true
+                && (state === disconnectedState || state === failedState)
+                && (deviceState.properties.AvailableConnections?.length ?? 0) > 0
+            readonly property string interfaceName: deviceState.properties.Interface ?? ""
+            readonly property string status: busy ? qsTr("Changing connection…")
+                : connected ? qsTr("Connected")
+                : wiredState.properties.Carrier === false ? qsTr("Cable unplugged")
+                : canConnect ? qsTr("Disconnected") : qsTr("Unavailable")
+            property bool pending: false
+
+            property DBus.Properties deviceState: DBus.Properties {
+                busType: DBus.BusType.System
+                service: root.manager.service
+                path: device.devicePath
+                iface: "org.freedesktop.NetworkManager.Device"
+            }
+
+            property DBus.Properties wiredState: DBus.Properties {
+                busType: DBus.BusType.System
+                service: root.manager.service
+                path: device.ethernet ? device.devicePath : ""
+                iface: "org.freedesktop.NetworkManager.Device.Wired"
+            }
+
+            function changeConnection() {
+                if (!ethernet || busy || (!connected && !canConnect))
+                    return
+
+                const disconnect = connected
+                const request = disconnect
+                    ? { service: deviceState.service, path: devicePath, iface: deviceState.iface, member: "Disconnect" }
+                    : { service: root.manager.service, path: root.manager.path, iface: root.manager.iface,
+                        member: "ActivateConnection", signature: "ooo",
+                        arguments: [DBus.objectPath("/"), DBus.objectPath(devicePath), DBus.objectPath("/")] }
+                root.error = ""
+                pending = true
+                DBus.SystemBus.asyncCall(request, () => { pending = false }, () => {
+                    pending = false
+                    root.error = disconnect ? qsTr("Could not disconnect Ethernet") : qsTr("Could not connect Ethernet")
+                })
+            }
+        }
+    }
+
     function scan() {
         if (canEnable && wifiEnabled && !scanning) {
             error = ""
