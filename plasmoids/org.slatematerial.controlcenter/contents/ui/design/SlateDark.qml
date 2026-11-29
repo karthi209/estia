@@ -3,6 +3,8 @@ import QtQuick
 
 QtObject {
     readonly property color background: "#272b30"
+    readonly property color popupSurface: "#d9272b30"
+    readonly property color popupOutline: "#22ffffff"
     readonly property color surface: "#353a41"
     readonly property color hover: "#41464e"
     readonly property color selection: "#435361"

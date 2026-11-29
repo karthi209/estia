@@ -9,7 +9,9 @@ import "pages"
 Rectangle {
     id: root
 
-    color: Design.SlateDark.background
+    color: Design.SlateDark.popupSurface
+    border.color: Design.SlateDark.popupOutline
+    border.width: 1
     // Native controls in the detail pages share the popup's dark color roles.
     palette.window: Design.SlateDark.background
     palette.windowText: Design.SlateDark.text
