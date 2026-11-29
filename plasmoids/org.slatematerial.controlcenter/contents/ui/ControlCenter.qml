@@ -321,9 +321,9 @@ Rectangle {
                     enabled: modelData.kind !== "screenshot" || !root.screenshot?.busy
                     onClicked: modelData.action(headerButton)
                     background: Rectangle {
-                        radius: 18
-                        border.width: headerButton.visualFocus ? 1 : 0
-                        border.color: Design.SlateDark.accent
+                        radius: Design.SlateDark.controlRadius
+                        border.width: 1
+                        border.color: headerButton.visualFocus ? Design.SlateDark.accent : Design.SlateDark.controlOutline
                         color: headerButton.down ? Design.SlateDark.selection : headerButton.hovered ? Design.SlateDark.hover : Design.SlateDark.surface
                     }
                     contentItem: SymbolicIcon {
@@ -379,10 +379,10 @@ Rectangle {
                         audioDevices.collapse()
                 }
                 background: Rectangle {
-                    radius: 12
+                    radius: Design.SlateDark.controlRadius
                     color: outputButton.down ? Design.SlateDark.selection : outputButton.hovered || audioDevices.expanded ? Design.SlateDark.hover : Design.SlateDark.surface
-                    border.color: Design.SlateDark.accent
-                    border.width: outputButton.visualFocus ? 1 : 0
+                    border.color: outputButton.visualFocus ? Design.SlateDark.accent : Design.SlateDark.controlOutline
+                    border.width: 1
                 }
                 contentItem: SymbolicIcon {
                     iconName: audioDevices.expanded ? "go-up-symbolic" : "go-down-symbolic"
@@ -420,6 +420,13 @@ Rectangle {
             text: root.pageError
             color: Design.SlateDark.warningText
             wrapMode: Text.WordWrap
+        }
+
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 1
+            visible: root.visibleTiles.length > 0
+            color: Design.SlateDark.separator
         }
 
         GridLayout {

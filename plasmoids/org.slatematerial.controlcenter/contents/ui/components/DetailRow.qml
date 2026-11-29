@@ -23,11 +23,11 @@ Controls.AbstractButton {
     Accessible.description: [description, actionLabel].filter(Boolean).join(" · ")
 
     background: Rectangle {
-        radius: 12
+        radius: Design.SlateDark.controlRadius
         color: !root.actionOnly && (root.hovered || root.down) ? Design.SlateDark.hover
             : root.selected ? Design.SlateDark.selection : Design.SlateDark.surface
-        border.color: Design.SlateDark.accent
-        border.width: root.visualFocus ? 1 : 0
+        border.color: root.visualFocus ? Design.SlateDark.accent : Design.SlateDark.separator
+        border.width: 1
     }
 
     contentItem: RowLayout {

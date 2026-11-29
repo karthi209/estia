@@ -5,6 +5,8 @@ QtObject {
     readonly property color background: "#272b30"
     readonly property color popupSurface: "#d9272b30"
     readonly property color popupOutline: "#22ffffff"
+    readonly property color controlOutline: "#545b63"
+    readonly property color separator: "#465058"
     readonly property color surface: "#353a41"
     readonly property color hover: "#41464e"
     readonly property color selection: "#435361"
@@ -26,6 +28,7 @@ QtObject {
     readonly property int captionSize: 11
     readonly property int annotationSize: 10
 
+    readonly property int controlRadius: 6
     readonly property int popupWidth: 360
     readonly property int popupRadius: 14
     readonly property int popupPadding: 14

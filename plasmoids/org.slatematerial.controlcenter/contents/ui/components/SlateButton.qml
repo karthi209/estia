@@ -8,9 +8,9 @@ Controls.Button {
     font.pixelSize: Design.SlateDark.bodySize
     leftPadding: 12
     rightPadding: 12
-    topPadding: 8
-    bottomPadding: 8
-    implicitHeight: Math.max(36, implicitContentHeight + topPadding + bottomPadding)
+    topPadding: 6
+    bottomPadding: 6
+    implicitHeight: Math.max(32, implicitContentHeight + topPadding + bottomPadding)
 
     contentItem: Text {
         text: root.text
@@ -22,10 +22,11 @@ Controls.Button {
     }
 
     background: Rectangle {
-        radius: 12
+        radius: Design.SlateDark.controlRadius
         color: root.down ? Design.SlateDark.selection : root.hovered ? Design.SlateDark.hover : Design.SlateDark.surface
-        border.width: root.activeFocus && root.visualFocus ? 1 : 0
-        border.color: Design.SlateDark.accent
+        border.width: 1
+        border.color: root.visualFocus ? Design.SlateDark.accent
+            : root.enabled ? Design.SlateDark.controlOutline : Design.SlateDark.separator
         Behavior on color { ColorAnimation { duration: 100 } }
     }
 }

@@ -20,7 +20,9 @@ Rectangle {
 
     implicitHeight: 46
     implicitWidth: 150
-    radius: 9
+    radius: Design.SlateDark.controlRadius
+    border.width: 1
+    border.color: root.active ? Design.SlateDark.mutedTrack : Design.SlateDark.controlOutline
     color: active ? Design.SlateDark.selection : Design.SlateDark.surface
     Behavior on color { ColorAnimation { duration: 100 } }
 
@@ -87,7 +89,7 @@ Rectangle {
                 }
             }
             background: Rectangle {
-                radius: 6
+                radius: Design.SlateDark.controlRadius - 2
                 color: primary.down ? Design.SlateDark.pressedOverlay : primary.hovered ? Design.SlateDark.hoverOverlay : "transparent"
                 border.width: primary.visualFocus ? 1 : 0
                 border.color: Design.SlateDark.accent
@@ -109,7 +111,7 @@ Rectangle {
                 color: Design.SlateDark.text
             }
             background: Rectangle {
-                radius: 6
+                radius: Design.SlateDark.controlRadius - 2
                 color: disclosure.down ? Design.SlateDark.pressedOverlay : disclosure.hovered ? Design.SlateDark.disclosureHover : "transparent"
                 border.width: disclosure.visualFocus ? 1 : 0
                 border.color: Design.SlateDark.accent
