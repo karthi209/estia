@@ -65,7 +65,7 @@ ColumnLayout {
             implicitHeight: labels.implicitHeight + 20
             height: implicitHeight
             radius: 12
-            color: Design.SlateDark.surface
+            color: root.palette.button
 
             ColumnLayout {
                 id: labels
@@ -77,7 +77,7 @@ ColumnLayout {
                     Layout.fillWidth: true
                     text: summary || qsTr("Notification")
                     textFormat: Text.PlainText
-                    color: Design.SlateDark.text
+                    color: root.palette.windowText
                     font.pixelSize: Design.SlateDark.bodySize
                     font.weight: Font.DemiBold
                     wrapMode: Text.Wrap
@@ -93,7 +93,7 @@ ColumnLayout {
                             ? new Date(created).toLocaleString(Qt.locale(), Locale.ShortFormat) : ""
                     ].filter(Boolean).join(" · ")
                     textFormat: Text.PlainText
-                    color: Design.SlateDark.secondaryText
+                    color: root.palette.placeholderText
                     font.pixelSize: Design.SlateDark.captionSize
                     elide: Text.ElideRight
                 }

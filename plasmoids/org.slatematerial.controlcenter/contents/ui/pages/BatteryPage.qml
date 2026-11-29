@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Controls as Controls
 import QtQuick.Layouts
 import "../components"
-import "../design" as Design
 
 ColumnLayout {
     id: root
@@ -31,6 +30,6 @@ ColumnLayout {
         to: 100
         value: battery.percentage
         Accessible.name: qsTr("Battery charge")
-        palette.highlight: Design.SlateDark.accent
+        palette.highlight: root.palette.highlight
     }
 }

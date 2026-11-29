@@ -3,7 +3,6 @@ import QtQuick.Controls as Controls
 import QtQuick.Layouts
 import QtQuick.Window
 import "../components"
-import "../design" as Design
 
 ColumnLayout {
     id: root
@@ -89,12 +88,12 @@ ColumnLayout {
             width: parent.width
             height: 6
             radius: 3
-            color: Design.SlateDark.hover
+            color: root.palette.light
             Rectangle {
                 width: seekBar.position * parent.width
                 height: parent.height
                 radius: parent.radius
-                color: Design.SlateDark.accent
+                color: root.palette.highlight
             }
         }
         handle: Item { width: 0; height: 0 }
@@ -131,7 +130,7 @@ ColumnLayout {
                 Controls.ToolTip.visible: hovered
                 contentItem: SymbolicIcon {
                     iconName: modelData.icon
-                    color: Design.SlateDark.text
+                    color: root.palette.windowText
                     opacity: parent.enabled ? 1 : 0.45
                 }
                 onClicked: modelData.action()

@@ -22,8 +22,8 @@ Rectangle {
     implicitWidth: 150
     radius: Design.SlateDark.controlRadius
     border.width: 1
-    border.color: root.active ? Design.SlateDark.mutedTrack : Design.SlateDark.controlOutline
-    color: active ? Design.SlateDark.selection : Design.SlateDark.surface
+    border.color: root.active ? root.palette.shadow : root.palette.midlight
+    color: active ? root.palette.dark : root.palette.button
     Behavior on color { ColorAnimation { duration: 100 } }
 
     Rectangle {
@@ -33,7 +33,7 @@ Rectangle {
         width: 2
         height: 16
         radius: 1
-        color: Design.SlateDark.accent
+        color: root.palette.highlight
         visible: root.active
     }
 
@@ -62,7 +62,7 @@ Rectangle {
                 SymbolicIcon {
                     iconName: root.iconName
 
-                    color: Design.SlateDark.text
+                    color: root.palette.windowText
                     Layout.preferredWidth: 16
                     Layout.preferredHeight: 16
                 }
@@ -74,7 +74,7 @@ Rectangle {
                         elide: Text.ElideRight
                         id: tileTitle
                         text: root.title
-                        color: Design.SlateDark.text
+                        color: root.palette.windowText
                         font.pixelSize: Design.SlateDark.bodySize
                         font.weight: Font.DemiBold
                     }
@@ -83,7 +83,7 @@ Rectangle {
                         elide: Text.ElideRight
                         id: tileSubtitle
                         text: root.subtitle
-                        color: Design.SlateDark.secondaryText
+                        color: root.palette.placeholderText
                         font.pixelSize: Design.SlateDark.captionSize
                     }
                 }
@@ -92,7 +92,7 @@ Rectangle {
                 radius: Design.SlateDark.controlRadius - 2
                 color: primary.down ? Design.SlateDark.pressedOverlay : primary.hovered ? Design.SlateDark.hoverOverlay : "transparent"
                 border.width: primary.visualFocus ? 1 : 0
-                border.color: Design.SlateDark.accent
+                border.color: root.palette.highlight
             }
         }
 
@@ -108,13 +108,13 @@ Rectangle {
             contentItem: SymbolicIcon {
                 iconName: "go-next-symbolic"
 
-                color: Design.SlateDark.text
+                color: root.palette.windowText
             }
             background: Rectangle {
                 radius: Design.SlateDark.controlRadius - 2
                 color: disclosure.down ? Design.SlateDark.pressedOverlay : disclosure.hovered ? Design.SlateDark.disclosureHover : "transparent"
                 border.width: disclosure.visualFocus ? 1 : 0
-                border.color: Design.SlateDark.accent
+                border.color: root.palette.highlight
             }
         }
     }

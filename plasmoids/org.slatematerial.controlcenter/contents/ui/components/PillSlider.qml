@@ -37,14 +37,14 @@ RowLayout {
 
         background: Rectangle {
             radius: 16
-            color: iconButton.hovered || iconButton.activeFocus ? Design.SlateDark.hover : "transparent"
+            color: iconButton.hovered || iconButton.activeFocus ? root.palette.light : "transparent"
         }
 
         contentItem: SymbolicIcon {
             implicitWidth: 22
             implicitHeight: 22
             iconName: root.iconName
-            color: Design.SlateDark.text
+            color: root.palette.windowText
             opacity: root.muted ? 0.5 : 1.0
         }
     }
@@ -88,9 +88,9 @@ RowLayout {
                 width: slider.availableWidth
                 height: 22
                 radius: 11
-                color: Design.SlateDark.hover
+                color: root.palette.light
                 border.width: slider.visualFocus ? 1 : 0
-                border.color: Design.SlateDark.accent
+                border.color: root.palette.highlight
 
                 Rectangle {
                     width: slider.position * parent.width
@@ -100,8 +100,8 @@ RowLayout {
                     radius: 11
 
                     color: root.muted
-                        ? Design.SlateDark.mutedTrack
-                        : Design.SlateDark.accent
+                        ? root.palette.shadow
+                        : root.palette.highlight
                 }
             }
 
@@ -115,7 +115,7 @@ RowLayout {
         Text {
             visible: root.subtitle.length > 0
             text: root.subtitle
-            color: Design.SlateDark.secondaryText
+            color: root.palette.placeholderText
             font.pixelSize: Design.SlateDark.captionSize
 
             Layout.fillWidth: true
@@ -125,7 +125,7 @@ RowLayout {
 
     Text {
         text: root.enabled ? Math.round(slider.value) + root.valueSuffix : "—"
-        color: Design.SlateDark.secondaryText
+        color: root.palette.placeholderText
         font.pixelSize: Design.SlateDark.labelSize
         Layout.preferredWidth: Math.max(34, implicitWidth)
         horizontalAlignment: Text.AlignRight

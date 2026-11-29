@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Controls as Controls
 import QtQuick.Layouts
-import "../design" as Design
 import "../backends"
 import "../components"
 
@@ -75,7 +74,7 @@ ColumnLayout {
                     Layout.fillWidth: true
                     implicitHeight: fields.implicitHeight + 24
                     radius: 14
-                    color: Design.SlateDark.surface
+                    color: root.palette.button
 
                     ColumnLayout {
                         id: fields
@@ -104,7 +103,7 @@ ColumnLayout {
                                 Controls.Label {
                                     Layout.fillWidth: true
                                     text: modelData.label
-                                    color: Design.SlateDark.secondaryText
+                                    color: root.palette.placeholderText
                                 }
                                 Controls.Label { text: modelData.value }
                             }

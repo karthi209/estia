@@ -15,7 +15,7 @@ Controls.Button {
     contentItem: Text {
         text: root.text
         font: root.font
-        color: root.enabled ? Design.SlateDark.text : Design.SlateDark.inactiveText
+        color: root.enabled ? root.palette.windowText : root.palette.mid
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
         elide: Text.ElideRight
@@ -23,10 +23,10 @@ Controls.Button {
 
     background: Rectangle {
         radius: Design.SlateDark.controlRadius
-        color: root.down ? Design.SlateDark.selection : root.hovered ? Design.SlateDark.hover : Design.SlateDark.surface
+        color: root.down ? root.palette.dark : root.hovered ? root.palette.light : root.palette.button
         border.width: 1
-        border.color: root.visualFocus ? Design.SlateDark.accent
-            : root.enabled ? Design.SlateDark.controlOutline : Design.SlateDark.separator
+        border.color: root.visualFocus ? root.palette.highlight
+            : root.enabled ? root.palette.midlight : Qt.alpha(root.palette.midlight, 0.75)
         Behavior on color { ColorAnimation { duration: 100 } }
     }
 }

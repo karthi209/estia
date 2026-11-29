@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Controls as Controls
 import QtQuick.Layouts
 import QtQuick.Window
-import "../design" as Design
 import "../components"
 
 ColumnLayout {
@@ -118,7 +117,7 @@ ColumnLayout {
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
             text: root.previewError || qsTr("Moving the slider previews the color for 15 seconds. Save changes in KDE Settings.")
-            color: Design.SlateDark.secondaryText
+            color: root.palette.placeholderText
         }
     }
 

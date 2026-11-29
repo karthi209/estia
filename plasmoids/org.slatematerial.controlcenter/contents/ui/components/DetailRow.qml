@@ -24,9 +24,9 @@ Controls.AbstractButton {
 
     background: Rectangle {
         radius: Design.SlateDark.controlRadius
-        color: !root.actionOnly && (root.hovered || root.down) ? Design.SlateDark.hover
-            : root.selected ? Design.SlateDark.selection : Design.SlateDark.surface
-        border.color: root.visualFocus ? Design.SlateDark.accent : Design.SlateDark.separator
+        color: !root.actionOnly && (root.hovered || root.down) ? root.palette.light
+            : root.selected ? root.palette.dark : root.palette.button
+        border.color: root.visualFocus ? root.palette.highlight : Qt.alpha(root.palette.midlight, 0.75)
         border.width: 1
     }
 
@@ -36,7 +36,7 @@ Controls.AbstractButton {
         SymbolicIcon {
             visible: root.symbol.length > 0
             iconName: root.symbol
-            color: Design.SlateDark.text
+            color: root.palette.windowText
             Layout.preferredWidth: 18
             Layout.preferredHeight: 18
         }
@@ -50,7 +50,7 @@ Controls.AbstractButton {
                 Layout.fillWidth: true
                 text: root.title
                 elide: Text.ElideRight
-                color: Design.SlateDark.text
+                color: root.palette.windowText
                 font.pixelSize: Design.SlateDark.bodySize
                 font.weight: Font.DemiBold
             }
@@ -59,7 +59,7 @@ Controls.AbstractButton {
                 visible: text.length > 0
                 text: root.description
                 elide: Text.ElideRight
-                color: Design.SlateDark.secondaryText
+                color: root.palette.placeholderText
                 font.pixelSize: Design.SlateDark.captionSize
             }
         }
@@ -67,7 +67,7 @@ Controls.AbstractButton {
         Text {
             visible: !root.actionOnly && root.actionLabel.length > 0
             text: root.actionLabel
-            color: Design.SlateDark.accent
+            color: root.palette.highlight
             font.pixelSize: Design.SlateDark.captionSize
         }
 
@@ -81,7 +81,7 @@ Controls.AbstractButton {
         SymbolicIcon {
             visible: root.selected
             iconName: "selection-check-symbolic"
-            color: Design.SlateDark.accent
+            color: root.palette.highlight
             Layout.preferredWidth: 16
             Layout.preferredHeight: 16
         }
