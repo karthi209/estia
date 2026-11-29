@@ -26,9 +26,9 @@ kpackagetool6 --type Plasma/Applet --install ./plasmoids/org.slatematerial.contr
 
 Use `--upgrade` for an existing installation. Add **Estia**
 from Plasma's widget picker. Installation requires KDE Plasma and its native
-modules. The Slate Dark palette and symbols ship with Estia. It uses regular
-system fonts and keeps its own typography hierarchy. Slate Light and System
-colour presets are planned.
+modules. Estia follows KDE’s Plasma Style for the popup background and uses
+the active color scheme, icon theme, and system font. It defines its own compact
+layout and typography hierarchy.
 
 Development validation used Fedora KDE, Plasma 6.8.3, Qt 6.11.2, and Wayland.
 Missing optional KDE modules can make the associated controls unavailable.

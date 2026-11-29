@@ -20,10 +20,10 @@ Rectangle {
 
     implicitHeight: 46
     implicitWidth: 150
-    radius: Design.SlateDark.controlRadius
+    radius: Design.Metrics.controlRadius
     border.width: 1
-    border.color: root.active ? root.palette.shadow : root.palette.midlight
-    color: active ? root.palette.dark : root.palette.button
+    border.color: root.active ? root.palette.highlight : root.palette.mid
+    color: active ? root.palette.highlight : root.palette.button
     Behavior on color { ColorAnimation { duration: 100 } }
 
     Rectangle {
@@ -33,7 +33,7 @@ Rectangle {
         width: 2
         height: 16
         radius: 1
-        color: root.palette.highlight
+        color: root.palette.highlightedText
         visible: root.active
     }
 
@@ -62,7 +62,7 @@ Rectangle {
                 SymbolicIcon {
                     iconName: root.iconName
 
-                    color: root.palette.windowText
+                    color: root.active ? root.palette.highlightedText : root.palette.buttonText
                     Layout.preferredWidth: 16
                     Layout.preferredHeight: 16
                 }
@@ -74,8 +74,8 @@ Rectangle {
                         elide: Text.ElideRight
                         id: tileTitle
                         text: root.title
-                        color: root.palette.windowText
-                        font.pixelSize: Design.SlateDark.bodySize
+                        color: root.active ? root.palette.highlightedText : root.palette.buttonText
+                        font.pixelSize: Design.Metrics.bodySize
                         font.weight: Font.DemiBold
                     }
                     Text {
@@ -83,16 +83,16 @@ Rectangle {
                         elide: Text.ElideRight
                         id: tileSubtitle
                         text: root.subtitle
-                        color: root.palette.placeholderText
-                        font.pixelSize: Design.SlateDark.captionSize
+                        color: root.active ? root.palette.highlightedText : root.palette.placeholderText
+                        font.pixelSize: Design.Metrics.captionSize
                     }
                 }
             }
             background: Rectangle {
-                radius: Design.SlateDark.controlRadius - 2
-                color: primary.down ? Design.SlateDark.pressedOverlay : primary.hovered ? Design.SlateDark.hoverOverlay : "transparent"
-                border.width: primary.visualFocus ? 1 : 0
-                border.color: root.palette.highlight
+                radius: Design.Metrics.controlRadius - 2
+                color: !root.active && (primary.hovered || primary.down) ? root.palette.light : "transparent"
+                border.width: primary.visualFocus || (root.active && (primary.hovered || primary.down)) ? 1 : 0
+                border.color: root.active ? root.palette.highlightedText : root.palette.highlight
             }
         }
 
@@ -108,13 +108,13 @@ Rectangle {
             contentItem: SymbolicIcon {
                 iconName: "go-next-symbolic"
 
-                color: root.palette.windowText
+                color: root.active ? root.palette.highlightedText : root.palette.buttonText
             }
             background: Rectangle {
-                radius: Design.SlateDark.controlRadius - 2
-                color: disclosure.down ? Design.SlateDark.pressedOverlay : disclosure.hovered ? Design.SlateDark.disclosureHover : "transparent"
-                border.width: disclosure.visualFocus ? 1 : 0
-                border.color: root.palette.highlight
+                radius: Design.Metrics.controlRadius - 2
+                color: !root.active && (disclosure.hovered || disclosure.down) ? root.palette.light : "transparent"
+                border.width: disclosure.visualFocus || (root.active && (disclosure.hovered || disclosure.down)) ? 1 : 0
+                border.color: root.active ? root.palette.highlightedText : root.palette.highlight
             }
         }
     }

@@ -3,7 +3,6 @@ import "design" as Design
 import QtQuick.Layouts
 import QtQuick.Controls as Controls
 import org.kde.plasma.plasmoid
-import org.kde.plasma.core as PlasmaCore
 import org.kde.kirigami as Kirigami
 import "components"
 
@@ -18,17 +17,6 @@ PlasmoidItem {
                     root.fullRepresentationItem?.openHome()
             })
     }
-
-    readonly property bool followPlasmaColors: Plasmoid.configuration.followPlasmaColors
-
-    Plasmoid.contextualActions: [
-        PlasmaCore.Action {
-            text: qsTr("Use Plasma colors")
-            checkable: true
-            checked: root.followPlasmaColors
-            onTriggered: Plasmoid.configuration.followPlasmaColors = !root.followPlasmaColors
-        }
-    ]
 
     preferredRepresentation: compactRepresentation
 
@@ -111,7 +99,7 @@ PlasmoidItem {
             anchors.margins: 2
             radius: height / 2
             color: compact.hovered || compact.visualFocus
-                ? (root.followPlasmaColors ? Qt.alpha(root.Kirigami.Theme.textColor, 0.14) : Design.SlateDark.hover)
+                ? root.Kirigami.Theme.hoverColor
                 : "transparent"
             Behavior on color { ColorAnimation { duration: 100 } }
         }
@@ -157,7 +145,7 @@ PlasmoidItem {
                             return "night-light-symbolic"
                         }
                     }
-                    color: root.followPlasmaColors ? root.Kirigami.Theme.textColor : Design.SlateDark.text
+                    color: root.Kirigami.Theme.textColor
                     Layout.preferredWidth: 18
                     Layout.preferredHeight: 18
                     Layout.minimumWidth: 18
@@ -172,7 +160,6 @@ PlasmoidItem {
     }
 
     fullRepresentation: ControlCenter {
-        followPlasmaColors: root.followPlasmaColors
         audio: audioLoader.item
         bluetoothBackend: bluetoothLoader.item
         notifications: notificationLoader.item
@@ -181,9 +168,9 @@ PlasmoidItem {
         onDismissRequested: root.expanded = false
         tilePreferences: Plasmoid.configuration.tiles
         onTilePreferencesEdited: value => Plasmoid.configuration.tiles = value
-        Layout.minimumWidth: Design.SlateDark.popupWidth
-        Layout.preferredWidth: Design.SlateDark.popupWidth
-        Layout.maximumWidth: Design.SlateDark.popupWidth
+        Layout.minimumWidth: Design.Metrics.popupWidth
+        Layout.preferredWidth: Design.Metrics.popupWidth
+        Layout.maximumWidth: Design.Metrics.popupWidth
         Layout.minimumHeight: implicitHeight
         Layout.preferredHeight: implicitHeight
         Layout.maximumHeight: implicitHeight

@@ -116,7 +116,7 @@ RowLayout {
             visible: root.subtitle.length > 0
             text: root.subtitle
             color: root.palette.placeholderText
-            font.pixelSize: Design.SlateDark.captionSize
+            font.pixelSize: Design.Metrics.captionSize
 
             Layout.fillWidth: true
             elide: Text.ElideRight
@@ -126,7 +126,7 @@ RowLayout {
     Text {
         text: root.enabled ? Math.round(slider.value) + root.valueSuffix : "—"
         color: root.palette.placeholderText
-        font.pixelSize: Design.SlateDark.labelSize
+        font.pixelSize: Design.Metrics.labelSize
         Layout.preferredWidth: Math.max(34, implicitWidth)
         horizontalAlignment: Text.AlignRight
     }

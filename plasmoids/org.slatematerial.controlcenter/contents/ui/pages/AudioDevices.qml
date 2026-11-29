@@ -80,7 +80,7 @@ ColumnLayout {
                 onClicked: root.audio.selectOutput(device)
                 background: Rectangle {
                     radius: 12
-                    color: deviceButton.selected ? root.palette.dark
+                    color: deviceButton.selected ? root.palette.highlight
                         : deviceButton.down || deviceButton.hovered ? root.palette.light : "transparent"
                     border.width: deviceButton.visualFocus ? 1 : 0
                     border.color: root.palette.highlight
@@ -89,7 +89,7 @@ ColumnLayout {
                     spacing: 8
                     SymbolicIcon {
                         iconName: "audio-card-symbolic"
-                        color: root.palette.placeholderText
+                        color: deviceButton.selected ? root.palette.highlightedText : root.palette.placeholderText
                         Layout.preferredWidth: 18
                         Layout.preferredHeight: 18
                     }
@@ -99,8 +99,8 @@ ColumnLayout {
                         Text {
                             id: deviceName
                             text: deviceButton.device?.description ?? ""
-                            color: root.palette.windowText
-                            font.pixelSize: Design.SlateDark.bodySize
+                            color: deviceButton.selected ? root.palette.highlightedText : root.palette.windowText
+                            font.pixelSize: Design.Metrics.bodySize
                             font.weight: deviceButton.selected ? Font.DemiBold : Font.Normal
                             elide: Text.ElideRight
                             Layout.fillWidth: true
@@ -108,14 +108,14 @@ ColumnLayout {
                         Text {
                             visible: text.length > 0
                             text: deviceButton.device?.virtualDevice ? qsTr("Virtual output") : ""
-                            color: root.palette.placeholderText
-                            font.pixelSize: Design.SlateDark.annotationSize
+                            color: deviceButton.selected ? root.palette.highlightedText : root.palette.placeholderText
+                            font.pixelSize: Design.Metrics.annotationSize
                         }
                     }
                     SymbolicIcon {
                         opacity: deviceButton.selected ? 1 : 0
                         iconName: "selection-check-symbolic"
-                        color: root.palette.windowText
+                        color: deviceButton.selected ? root.palette.highlightedText : root.palette.windowText
                         Layout.preferredWidth: 16
                         Layout.preferredHeight: 16
                     }
@@ -127,7 +127,7 @@ ColumnLayout {
             visible: devices.count === 0
             text: qsTr("No audio outputs")
             color: root.palette.placeholderText
-            font.pixelSize: Design.SlateDark.labelSize
+            font.pixelSize: Design.Metrics.labelSize
         }
     }
     Text {
@@ -135,7 +135,7 @@ ColumnLayout {
         Layout.topMargin: 3
         text: qsTr("Microphone")
         color: root.palette.windowText
-        font.pixelSize: Design.SlateDark.labelSize
+        font.pixelSize: Design.Metrics.labelSize
         font.weight: Font.DemiBold
     }
 

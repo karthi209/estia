@@ -78,7 +78,7 @@ ColumnLayout {
                     text: summary || qsTr("Notification")
                     textFormat: Text.PlainText
                     color: root.palette.windowText
-                    font.pixelSize: Design.SlateDark.bodySize
+                    font.pixelSize: Design.Metrics.bodySize
                     font.weight: Font.DemiBold
                     wrapMode: Text.Wrap
                     maximumLineCount: 2
@@ -94,7 +94,7 @@ ColumnLayout {
                     ].filter(Boolean).join(" · ")
                     textFormat: Text.PlainText
                     color: root.palette.placeholderText
-                    font.pixelSize: Design.SlateDark.captionSize
+                    font.pixelSize: Design.Metrics.captionSize
                     elide: Text.ElideRight
                 }
             }

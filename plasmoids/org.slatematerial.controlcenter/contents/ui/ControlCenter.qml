@@ -10,40 +10,13 @@ import "pages"
 Rectangle {
     id: root
 
-    property bool followPlasmaColors: false
-
-    color: followPlasmaColors ? Qt.alpha(palette.window, 0.85) : Design.SlateDark.popupSurface
-    border.color: followPlasmaColors ? palette.midlight : Design.SlateDark.popupOutline
-    border.width: 1
-
-    readonly property color accentColor: followPlasmaColors ? Kirigami.Theme.highlightColor : Design.SlateDark.accent
-    readonly property color buttonColor: followPlasmaColors ? Qt.tint(windowColor, Qt.alpha(foregroundColor, 0.07)) : Design.SlateDark.surface
-    readonly property color foregroundColor: followPlasmaColors ? Kirigami.Theme.textColor : Design.SlateDark.text
-    readonly property color windowColor: followPlasmaColors ? Kirigami.Theme.backgroundColor : Design.SlateDark.background
-    // Shared by custom controls and Qt Quick Controls via palette inheritance.
-    palette.window: windowColor
-    palette.windowText: foregroundColor
-    palette.base: buttonColor
-    palette.text: foregroundColor
-    palette.button: buttonColor
-    palette.buttonText: foregroundColor
-    palette.highlight: accentColor
-    palette.highlightedText: followPlasmaColors ? Kirigami.Theme.highlightedTextColor : Design.SlateDark.accentText
-    palette.placeholderText: followPlasmaColors ? Qt.tint(windowColor, Qt.alpha(foregroundColor, 0.76)) : Design.SlateDark.secondaryText
-    palette.light: followPlasmaColors ? Qt.tint(buttonColor, Qt.alpha(foregroundColor, 0.08)) : Design.SlateDark.hover
-    palette.dark: followPlasmaColors ? Qt.tint(buttonColor, Qt.alpha(accentColor, 0.26)) : Design.SlateDark.selection
-    palette.mid: followPlasmaColors ? Kirigami.Theme.disabledTextColor : Design.SlateDark.inactiveText
-    palette.midlight: followPlasmaColors ? Qt.tint(buttonColor, Qt.alpha(foregroundColor, 0.23)) : Design.SlateDark.controlOutline
-    palette.alternateBase: followPlasmaColors ? Kirigami.Theme.alternateBackgroundColor : Design.SlateDark.background
-    palette.shadow: followPlasmaColors ? Qt.tint(windowColor, Qt.alpha(foregroundColor, 0.42)) : Design.SlateDark.mutedTrack
-    palette.linkVisited: followPlasmaColors ? Kirigami.Theme.neutralTextColor : Design.SlateDark.warningText
-    readonly property color separatorColor: followPlasmaColors ? palette.midlight : Design.SlateDark.separator
-    radius: Design.SlateDark.popupRadius
+    // The Plasma popup window paints the active Plasma Style's background.
+    color: "transparent"
     opacity: Window.window && !Window.window.visible ? 0 : 1
     Behavior on opacity { NumberAnimation { duration: 100 } }
 
-    implicitWidth: Design.SlateDark.popupWidth
-    implicitHeight: (pageLoader.status === Loader.Ready ? pageLoader.implicitHeight : content.implicitHeight) + 2 * Design.SlateDark.popupPadding
+    implicitWidth: Design.Metrics.popupWidth
+    implicitHeight: (pageLoader.status === Loader.Ready ? pageLoader.implicitHeight : content.implicitHeight) + 2 * Design.Metrics.popupPadding
     property string pageModule: ""
     property string pageError: ""
     signal dismissRequested()
@@ -205,7 +178,7 @@ Rectangle {
         id: pageLoader
         objectName: "detailPage"
         anchors.fill: parent
-        anchors.margins: Design.SlateDark.popupPadding
+        anchors.margins: Design.Metrics.popupPadding
         active: root.pageModule !== ""
         asynchronous: true
         visible: status === Loader.Ready
@@ -291,7 +264,7 @@ Rectangle {
         id: content
         visible: pageLoader.status !== Loader.Ready
         anchors.fill: parent
-        anchors.margins: Design.SlateDark.popupPadding
+        anchors.margins: Design.Metrics.popupPadding
         spacing: 12
 
         RowLayout {
@@ -336,10 +309,10 @@ Rectangle {
                     enabled: modelData.kind !== "screenshot" || !root.screenshot?.busy
                     onClicked: modelData.action(headerButton)
                     background: Rectangle {
-                        radius: Design.SlateDark.controlRadius
+                        radius: Design.Metrics.controlRadius
                         border.width: 1
                         border.color: headerButton.visualFocus ? root.palette.highlight : root.palette.midlight
-                        color: headerButton.down ? root.palette.dark : headerButton.hovered ? root.palette.light : root.palette.button
+                        color: headerButton.down ? root.palette.midlight : headerButton.hovered ? root.palette.light : root.palette.button
                     }
                     contentItem: SymbolicIcon {
                         iconName: headerButton.modelData.icon + "-symbolic"
@@ -394,8 +367,8 @@ Rectangle {
                         audioDevices.collapse()
                 }
                 background: Rectangle {
-                    radius: Design.SlateDark.controlRadius
-                    color: outputButton.down ? root.palette.dark : outputButton.hovered || audioDevices.expanded ? root.palette.light : root.palette.button
+                    radius: Design.Metrics.controlRadius
+                    color: outputButton.down ? root.palette.midlight : outputButton.hovered || audioDevices.expanded ? root.palette.light : root.palette.button
                     border.color: outputButton.visualFocus ? root.palette.highlight : root.palette.midlight
                     border.width: 1
                 }
@@ -433,7 +406,7 @@ Rectangle {
             Layout.fillWidth: true
             visible: root.pageError.length > 0
             text: root.pageError
-            color: root.palette.linkVisited
+            color: Kirigami.Theme.neutralTextColor
             wrapMode: Text.WordWrap
         }
 
@@ -441,7 +414,7 @@ Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 1
             visible: root.visibleTiles.length > 0
-            color: root.separatorColor
+            color: root.palette.mid
         }
 
         GridLayout {

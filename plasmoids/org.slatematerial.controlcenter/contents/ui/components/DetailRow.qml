@@ -23,10 +23,10 @@ Controls.AbstractButton {
     Accessible.description: [description, actionLabel].filter(Boolean).join(" · ")
 
     background: Rectangle {
-        radius: Design.SlateDark.controlRadius
-        color: !root.actionOnly && (root.hovered || root.down) ? root.palette.light
-            : root.selected ? root.palette.dark : root.palette.button
-        border.color: root.visualFocus ? root.palette.highlight : Qt.alpha(root.palette.midlight, 0.75)
+        radius: Design.Metrics.controlRadius
+        color: root.selected ? root.palette.highlight
+            : !root.actionOnly && (root.hovered || root.down) ? root.palette.light : root.palette.button
+        border.color: root.visualFocus ? root.palette.highlight : root.palette.mid
         border.width: 1
     }
 
@@ -36,7 +36,7 @@ Controls.AbstractButton {
         SymbolicIcon {
             visible: root.symbol.length > 0
             iconName: root.symbol
-            color: root.palette.windowText
+            color: root.selected ? root.palette.highlightedText : root.palette.buttonText
             Layout.preferredWidth: 18
             Layout.preferredHeight: 18
         }
@@ -50,8 +50,8 @@ Controls.AbstractButton {
                 Layout.fillWidth: true
                 text: root.title
                 elide: Text.ElideRight
-                color: root.palette.windowText
-                font.pixelSize: Design.SlateDark.bodySize
+                color: root.selected ? root.palette.highlightedText : root.palette.buttonText
+                font.pixelSize: Design.Metrics.bodySize
                 font.weight: Font.DemiBold
             }
             Text {
@@ -59,16 +59,16 @@ Controls.AbstractButton {
                 visible: text.length > 0
                 text: root.description
                 elide: Text.ElideRight
-                color: root.palette.placeholderText
-                font.pixelSize: Design.SlateDark.captionSize
+                color: root.selected ? root.palette.highlightedText : root.palette.placeholderText
+                font.pixelSize: Design.Metrics.captionSize
             }
         }
 
         Text {
             visible: !root.actionOnly && root.actionLabel.length > 0
             text: root.actionLabel
-            color: root.palette.highlight
-            font.pixelSize: Design.SlateDark.captionSize
+            color: root.selected ? root.palette.highlightedText : root.palette.buttonText
+            font.pixelSize: Design.Metrics.captionSize
         }
 
         SlateButton {
@@ -81,7 +81,7 @@ Controls.AbstractButton {
         SymbolicIcon {
             visible: root.selected
             iconName: "selection-check-symbolic"
-            color: root.palette.highlight
+            color: root.selected ? root.palette.highlightedText : root.palette.buttonText
             Layout.preferredWidth: 16
             Layout.preferredHeight: 16
         }
