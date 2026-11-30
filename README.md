@@ -1,7 +1,5 @@
 # Estia
 
-*The centre of your desktop.*
-
 GNOME-inspired quick settings for KDE Plasma 6 with a slate palette and a
 compact panel button. The widget includes audio output and per-app volume,
 monitor brightness, Wi-Fi, Bluetooth, power profiles, Night Light, and Do Not
